@@ -526,6 +526,20 @@ html{scroll-padding-top:84px}
 .stu-form{margin-top:24px;background:var(--mint,#E6F6F5)}
 .pf-info{margin-top:14px;font-size:14px}
 .pf-info a{font-weight:600}
+/* Kontakt: jedna široka kartica za zakazivanje */
+.contact.contact-one{grid-template-columns:1fr!important}
+.contact-one .cbox.dark{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px 40px;align-items:start;padding:36px}
+.contact-one .cbox.dark>.row{grid-column:1/-1;margin-top:4px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.c1-head h3{margin:0 0 10px}
+.c1-head p{color:rgba(255,255,255,.78);font-size:15px;margin:0}
+.c1-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.c1-jump a{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s}
+.c1-jump a:hover{background:rgba(255,255,255,.22)}
+.c1-clinics{display:grid;gap:12px}
+.c1-clinics .clinic-row{margin:0}
+#upit-roditelji,#upit-studenti{scroll-margin-top:90px}
+@media(max-width:900px){.contact-one .cbox.dark{grid-template-columns:minmax(0,1fr);padding:24px 18px}}
+@media(max-width:640px){.c1-jump{gap:8px}.c1-jump a{padding:8px 12px;font-size:13px}}
 
 
 /* ================= MODERAN IZGLED (2026-11) ================= */

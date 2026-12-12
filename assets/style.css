@@ -540,6 +540,22 @@ html{scroll-padding-top:84px}
 #upit-roditelji,#upit-studenti{scroll-margin-top:90px}
 @media(max-width:900px){.contact-one .cbox.dark{grid-template-columns:minmax(0,1fr);padding:24px 18px}}
 @media(max-width:640px){.c1-jump{gap:8px}.c1-jump a{padding:8px 12px;font-size:13px}}
+/* Kontakt: dvije velike kartice klinika (12.12.2026) */
+.maps-top{margin-top:8px}
+.maps-top .map{display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.maps-top .map-logo{aspect-ratio:auto;height:240px;padding:30px 40px}
+.maps-top .map-logo img{max-height:180px;max-width:90%;width:auto;object-fit:contain}
+.maps-top .bd{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 24px 24px}
+.maps-top h3{font-size:22px!important;margin:0 0 4px}
+.maps-top .cl-tel a{font-weight:700;color:var(--navy);font-size:16px;text-decoration:none}
+.maps-top .bk-btns{flex-wrap:wrap}
+.maps-top .bk-btns .bk{width:auto;padding:0 16px;gap:6px}
+.c-info{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin:22px 0 6px;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);font-weight:600}
+.c-info .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--teal-ink)}
+.c-info .c1-jump{margin:0 0 0 auto}
+.c-info .c1-jump a{background:var(--navy);border-color:var(--navy)}
+@media(max-width:640px){.maps-top .map-logo{height:170px;padding:20px}.maps-top .map-logo img{max-height:130px}.c-info .c1-jump{margin:0}}
+.maps-top .bk.nav{background:#EEF2F7;color:var(--navy);display:inline-flex;align-items:center;font-weight:600;border-radius:12px;min-height:44px;text-decoration:none}.maps-top .bk.nav::before{content:"➜";margin-right:6px;font-size:13px}
 
 
 /* ================= MODERAN IZGLED (2026-11) ================= */
@@ -1302,6 +1318,9 @@ body.dark .nw p{color:var(--d-txt)!important}
 body.dark .press-bio p{color:var(--d-txt)!important}
 body.dark .press-topics{color:var(--d-txt)!important}
 body.dark .par-form h3{color:var(--d-txt)!important}
+body.dark .maps-top .cl-tel a{color:var(--d-txt)!important}
+body.dark .c-info{background:var(--d-card)!important;color:var(--d-txt)!important}
+body.dark .maps-top .bk.nav{background:rgba(255,255,255,.06)!important;color:var(--d-txt)!important}
 /* ===== Pristupačnost: kontrast u tamnom režimu ===== */
 body.dark .bk-fab,body.dark .faq-tabs button.on,body.dark .mbar .bk,body.dark .btn-primary{background:#0A7E7E!important;color:#fff!important}
 body.dark .faq-tabs button.on small{color:#fff!important}

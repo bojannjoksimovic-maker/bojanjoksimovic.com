@@ -506,6 +506,23 @@ html{scroll-padding-top:84px}
 .nw-cover{width:100%;border-radius:var(--radius);margin:0 0 26px;display:block;max-height:460px;object-fit:cover}
 .article ol{padding-left:22px;margin-top:8px;display:grid;gap:6px}
 .nw-gal{columns:2 240px;margin-top:14px}
+/* Obrasci za upit (FormSubmit) */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.inq-out{font-size:14px;font-weight:600;margin:0;min-height:0}
+.inq-out.ok{color:#0b7a4b}.inq-out.err{color:#b42318}
+.form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;color:var(--muted)}
+.form .chk input{min-height:0;width:18px;height:18px;margin-top:2px;flex:none}
+.par-form{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;margin-top:40px;padding:36px;border-radius:var(--radius);background:var(--sand,#F6F3EE)}
+.par-form>*{min-width:0}
+.par-form h3{font-size:clamp(24px,2.6vw,32px);margin:10px 0 12px;color:var(--navy)}
+.par-form p{color:var(--muted)}
+.pf-warn{margin-top:14px;padding:14px 16px;border-radius:12px;background:#FFF4ED;color:#8a3a12!important;font-size:14px}
+@media(max-width:980px){.par-form{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 16px}}
+@media(max-width:640px){.form .row2{grid-template-columns:1fr}.form{padding:20px}}
+.form,.form label{min-width:0}
+.form input:not([type=checkbox]),.form select,.form textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.form .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:640px){.form .row2{grid-template-columns:minmax(0,1fr)}}
 
 
 /* ================= MODERAN IZGLED (2026-11) ================= */
@@ -1267,6 +1284,7 @@ body.dark .nw{background:var(--d-card)!important}
 body.dark .nw p{color:var(--d-txt)!important}
 body.dark .press-bio p{color:var(--d-txt)!important}
 body.dark .press-topics{color:var(--d-txt)!important}
+body.dark .par-form h3{color:var(--d-txt)!important}
 /* ===== Pristupačnost: kontrast u tamnom režimu ===== */
 body.dark .bk-fab,body.dark .faq-tabs button.on,body.dark .mbar .bk,body.dark .btn-primary{background:#0A7E7E!important;color:#fff!important}
 body.dark .faq-tabs button.on small{color:#fff!important}

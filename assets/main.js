@@ -99,21 +99,41 @@
   }
 
   /* OBRAZAC ZA STUDENTE (otvara e-mail program) */
-  const form = $('#inqForm');
-  const sendInq = e => {
-    if (e) e.preventDefault();
-    if (!form.reportValidity()) return;
-    const to = form.dataset.to;
-    const d = new FormData(form);
-    const subj = `[${d.get('type')}] ${d.get('name')}`;
-    const body = `Ime i prezime: ${d.get('name')}\nE-mail: ${d.get('email')}\nUstanova / studij: ${d.get('inst')}\nVrsta upita: ${d.get('type')}\n\n${d.get('msg')}`;
-    const out = $('#inqOut');
-    if (!to) { out.textContent = isEn() ? 'The contact e-mail address will be added before the site goes live.' : 'E-mail adresa za kontakt biće upisana prije objavljivanja sajta.'; return; }
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    out.textContent = isEn() ? 'Your e-mail app should open with the message ready to send.' : 'Otvoriće se vaš e-mail program sa pripremljenom porukom.';
-  };
-  form?.addEventListener('submit', sendInq);
-  $('#inqBtn')?.addEventListener('click', sendInq);
+  // Obrasci za upit: šalju se direktno na e-mail preko FormSubmit (formsubmit.co); rezerva je mailto
+  document.querySelectorAll('form.js-inq').forEach(form => {
+    const out = form.querySelector('.inq-out');
+    const btn = form.querySelector('button[type="submit"]');
+    const say = (cls, sr, en) => { if (out) { out.className = 'inq-out ' + cls; out.textContent = isEn() ? en : sr; } };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const to = form.dataset.to, kind = form.dataset.kind || 'Upit';
+      const d = new FormData(form);
+      if (d.get('_honey')) return;
+      const subj = `[Sajt – ${kind}] ${d.get('type') || ''} – ${d.get('name')}`;
+      const lines = [['Ime i prezime', d.get('name')], ['E-mail', d.get('email')], ['Telefon', d.get('phone')], ['Uzrast djeteta', d.get('age')], ['Ustanova / studij', d.get('inst')], ['Vrsta upita', d.get('type')]].filter(x => x[1]);
+      const mailto = () => { window.location.href = `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lines.map(x => x[0] + ': ' + x[1]).join('\n') + '\n\n' + d.get('msg'))}`; };
+      if (!to) { say('err', 'E-mail adresa za kontakt nije podešena.', 'The contact e-mail address is not set.'); return; }
+      if (location.protocol === 'file:') { mailto(); say('ok', 'Otvoriće se vaš e-mail program sa pripremljenom porukom.', 'Your e-mail app will open with the message ready.'); return; }
+      const payload = { _subject: subj, _template: 'table', _replyto: d.get('email'), 'Vrsta': kind };
+      lines.forEach(([k, v]) => payload[k] = v);
+      payload['Poruka'] = d.get('msg');
+      payload['Stranica'] = location.href;
+      if (btn) btn.disabled = true;
+      say('', 'Šaljem…', 'Sending…');
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && String(j.success) === 'true') {
+          form.reset();
+          say('ok', 'Hvala! Vaš upit je poslat. Odgovor ćete dobiti na e-mail koji ste upisali.', 'Thank you! Your enquiry has been sent. You will receive a reply at the e-mail address you entered.');
+        } else throw new Error(j.message || r.status);
+      } catch (err) {
+        say('err', 'Slanje trenutno nije uspjelo. Otvaram vaš e-mail program sa pripremljenom porukom.', 'Sending failed. Opening your e-mail app with the message ready.');
+        setTimeout(mailto, 900);
+      } finally { if (btn) btn.disabled = false; }
+    });
+  });
 
   // YouTube: učitava se tek na klik (privatnost i brzina)
   document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {

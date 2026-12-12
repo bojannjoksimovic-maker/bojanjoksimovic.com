@@ -331,8 +331,27 @@
         <h3><span class="sr">Za studente i kolege</span><span class="en">Students & colleagues</span></h3>
         <p style="margin-top:10px;color:var(--muted)"><span class="sr">Mentorstvo za master i doktorske radove, statistička obrada podataka, dizajn istraživanja i naučna saradnja.</span><span class="en">Mentoring for master’s and doctoral theses, statistical analysis, study design and research collaboration.</span></p>
         <div class="row" style="color:var(--navy)"><div class="ic" style="background:var(--mint)"><svg width="20" height="20" fill="none" stroke="#0FA3A3" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><span class="sr">Medicinski fakultet Foča, Svetosavska 11</span><span class="en">Faculty of Medicine Foča, Svetosavska 11</span></div>
-        <a class="btn btn-primary" style="margin-top:24px" href="studenti.html"><span class="sr">Pošaljite upit</span><span class="en">Send an enquiry</span> →</a>
+        <a class="btn btn-primary" style="margin-top:24px" href="studenti.html#inqForm"><span class="sr">Pošaljite upit</span><span class="en">Send an enquiry</span> →</a>
       </div>
+    </div>
+    <div class="par-form" id="upit-roditelji">
+      <div class="pf-tx"><div class="kicker"><span class="sr">Za roditelje</span><span class="en">For parents</span></div>
+        <h3><span class="sr">Pošaljite pitanje doktoru</span><span class="en">Send a question to the doctor</span></h3>
+        <p><span class="sr">Ako imate pitanje o tegobama djeteta, nalazima ili kontrolnom pregledu, pišite ovdje. Upit stiže direktno na moj e-mail, a odgovor dobijate na adresu koju upišete.</span><span class="en">If you have a question about your child’s symptoms, test results or a follow-up visit, write here. Your message comes directly to my e-mail and I will reply to the address you enter.</span></p>
+        <p class="pf-warn"><span class="sr"><b>Hitna stanja:</b> ne čekajte odgovor na e-mail, javite se najbližoj hitnoj službi ili pozovite 124. Termin pregleda najbrže zakazujete telefonom ili porukom (Viber/WhatsApp) klinici.</span><span class="en"><b>Emergencies:</b> do not wait for an e-mail reply; go to the nearest emergency service or call 124. The fastest way to book a visit is to call or message the clinic (Viber/WhatsApp).</span></p></div>
+      <form class="form js-inq" data-to="bojannjoksimovic@gmail.com" data-kind="Roditelji">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row2"><label><span class="sr">Ime i prezime roditelja</span><span class="en">Parent’s full name</span><input name="name" required autocomplete="name"></label>
+        <label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>
+        <div class="row2"><label><span class="sr">Telefon (nije obavezno)</span><span class="en">Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label><span class="sr">Uzrast djeteta</span><span class="en">Child’s age</span><input name="age" placeholder="npr. 3 godine / e.g. 3 years"></label></div>
+        <label><span class="sr">Vrsta upita</span><span class="en">Type of enquiry</span><select name="type">
+          <option>Pitanje o tegobama djeteta / Symptoms</option><option>Nalazi i terapija / Results & treatment</option><option>Kontrolni pregled / Follow-up</option><option>Zakazivanje / Appointment</option><option>Drugo / Other</option></select></label>
+        <label><span class="sr">Poruka</span><span class="en">Message</span><textarea name="msg" required placeholder="Ukratko opišite tegobe i od kada traju. / Briefly describe the symptoms and how long they have lasted."></textarea></label>
+        <label class="chk"><input type="checkbox" name="consent" required> <span><span class="sr">Saglasan/saglasna sam da se podaci koriste samo za odgovor na ovaj upit</span><span class="en">I agree that my data will be used only to reply to this enquiry</span> (<a href="privatnost.html"><span class="sr">politika privatnosti</span><span class="en">privacy policy</span></a>).</span></label>
+        <button class="btn btn-primary" type="submit"><span class="sr">Pošalji pitanje</span><span class="en">Send question</span></button>
+        <p class="inq-out" role="status" aria-live="polite"></p>
+      </form>
     </div>
     <div class="maps"><div class="map"><div class="map-logo light"><img loading="lazy" decoding="async" width="480" height="133" src="img/preventiva_kids.webp" alt="Preventiva Kids"></div>
       <div class="bd"><div><div><h3>Preventiva Kids</h3><p><span class="sr">Banjaluka, ul. Jovana Surutke 3</span><span class="en">Jovana Surutke 3, Banja Luka</span></p></div></div><div class="bk-btns"><a class="bk call" href="https://www.google.com/maps/search/?api=1&amp;query=Jovana+Surutke+3,+Banja+Luka" target="_blank" rel="noopener"><span class="sr">Navigacija</span><span class="en">Directions</span></a></div></div></div><div class="map"><div class="map-logo dark"><img loading="lazy" decoding="async" width="310" height="240" src="img/logo_nasa_klinika.webp" alt="Naša klinika"></div>

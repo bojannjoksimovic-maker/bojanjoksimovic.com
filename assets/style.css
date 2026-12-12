@@ -523,6 +523,9 @@ html{scroll-padding-top:84px}
 .form input:not([type=checkbox]),.form select,.form textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .form .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:640px){.form .row2{grid-template-columns:minmax(0,1fr)}}
+.stu-form{margin-top:24px;background:var(--mint,#E6F6F5)}
+.pf-info{margin-top:14px;font-size:14px}
+.pf-info a{font-weight:600}
 
 
 /* ================= MODERAN IZGLED (2026-11) ================= */

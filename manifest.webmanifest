@@ -1,0 +1,43 @@
+{
+ "name": "Prof. dr Bojan Joksimović · dječiji gastroenterolog",
+ "short_name": "Dr Joksimović",
+ "description": "Pedijatar i subspecijalista dječije gastroenterohepatologije: pregledi, savjeti za roditelje i kalkulator rasta.",
+ "lang": "sr",
+ "start_url": "./?izvor=pocetni-ekran",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#0B2545",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Zakaži pregled",
+   "url": "./#kontakt"
+  },
+  {
+   "name": "Kalkulator rasta",
+   "url": "rast.html"
+  },
+  {
+   "name": "Blog za roditelje",
+   "url": "blog.html"
+  }
+ ]
+}

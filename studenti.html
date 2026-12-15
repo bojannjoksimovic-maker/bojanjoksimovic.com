@@ -65,14 +65,15 @@
   </div>
   <div><div class="kicker"><span class="sr">Upit</span><span class="en">Enquiry</span></div>
     <h2 id="upit" style="font-size:clamp(28px,3vw,38px);margin:10px 0 18px"><span class="sr">Pošaljite upit</span><span class="en">Send an enquiry</span></h2>
-    <form class="form js-inq" id="inqForm" data-to="bojannjoksimovic@gmail.com" data-kind="Studenti">
+    <form class="form js-inq" method="post" action="https://formsubmit.co/bojannjoksimovic@gmail.com" id="inqForm" data-to="bojannjoksimovic@gmail.com" data-kind="Studenti">
+      <input type="hidden" name="_subject" value="[Sajt – Studenti] Upit">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row2"><label><span class="sr">Ime i prezime</span><span class="en">Full name</span><input name="name" required autocomplete="name"></label>
       <label>E-mail<input name="email" type="email" required autocomplete="email"></label></div>
       <label><span class="sr">Ustanova / studij</span><span class="en">Institution / programme</span><input name="inst"></label>
       <label><span class="sr">Vrsta upita</span><span class="en">Type of enquiry</span><select name="type">
-        <option>Mentorstvo / Mentoring</option><option>Statistička obrada / Statistics</option><option>Pisanje rada / Writing</option><option>Naučna saradnja / Collaboration</option><option>Predavanje / Lecture</option><option>Drugo / Other</option></select></label>
-      <label><span class="sr">Poruka</span><span class="en">Message</span><textarea name="msg" required placeholder="Ukratko opišite temu, rok i šta vam je potrebno. / Briefly describe the topic, deadline and what you need."></textarea></label>
+        <option value="Mentorstvo" data-en="Mentoring">Mentorstvo</option><option value="Statistička obrada" data-en="Statistics">Statistička obrada</option><option value="Pisanje rada" data-en="Writing">Pisanje rada</option><option value="Naučna saradnja" data-en="Collaboration">Naučna saradnja</option><option value="Predavanje" data-en="Lecture">Predavanje</option><option value="Drugo" data-en="Other">Drugo</option></select></label>
+      <label><span class="sr">Poruka</span><span class="en">Message</span><textarea name="msg" required placeholder="Ukratko opišite temu, rok i šta vam je potrebno." data-ph-en="Briefly describe the topic, deadline and what you need."></textarea></label>
       <button class="btn btn-primary" type="submit"><span class="sr">Pošalji upit</span><span class="en">Send enquiry</span></button>
       <p class="inq-out" role="status" aria-live="polite"></p>
       <p class="hint"><span class="sr">Upit stiže direktno na e-mail prof. Joksimovića, a odgovor dobijate na adresu koju ste upisali.</span><span class="en">Your enquiry goes directly to Prof. Joksimović’s e-mail; the reply will be sent to the address you entered.</span> <span class="sr">Podaci se koriste samo za odgovor na upit</span><span class="en">Data is used only to reply to your enquiry</span> (<a href="privatnost.html"><span class="sr">politika privatnosti</span><span class="en">privacy policy</span></a>).</p>

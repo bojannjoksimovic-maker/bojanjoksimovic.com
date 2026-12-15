@@ -15,7 +15,22 @@
   }
   $('#bsr')?.addEventListener('click', () => setLang('sr'));
   $('#ben')?.addEventListener('click', () => setLang('en'));
+  /* natpisi u obrascima (placeholder, izbori) po izabranom jeziku */
+  function formLang() {
+    const en = isEn();
+    $$('[data-ph-en]').forEach(el => { if (!el.dataset.phSr) el.dataset.phSr = el.placeholder; el.placeholder = en ? el.dataset.phEn : el.dataset.phSr; });
+    $$('option[data-en]').forEach(o => { if (!o.dataset.sr) o.dataset.sr = o.textContent; o.textContent = en ? o.dataset.en : o.dataset.sr; });
+  }
+  document.addEventListener('langchange', formLang);
+  /* poruke o greškama u obrascu na jeziku sajta, a ne pregledača */
+  document.addEventListener('invalid', e => {
+    const el = e.target, v = el.validity, en = isEn();
+    if (v.valueMissing) el.setCustomValidity(el.type === 'checkbox' ? (en ? 'Please tick this box to continue.' : 'Označite ovo polje da biste nastavili.') : (en ? 'Please fill in this field.' : 'Molimo popunite ovo polje.'));
+    else if (v.typeMismatch && el.type === 'email') el.setCustomValidity(en ? 'Please enter a valid e-mail address.' : 'Unesite ispravnu e-mail adresu.');
+  }, true);
+  ['input', 'change'].forEach(t => document.addEventListener(t, e => { if (e.target.setCustomValidity) e.target.setCustomValidity(''); }, true));
   try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch (e) {}
+  formLang();
 
   /* MENI NA TELEFONU */
   const burger = $('#burger');
@@ -24,6 +39,11 @@
     burger.setAttribute('aria-expanded', o);
   });
   $$('#menu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      document.body.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); burger?.focus();
+    }
+  });
 
   /* ZAKAZIVANJE */
   const bk = $('#booking');
@@ -31,6 +51,15 @@
   $('#bkClose')?.addEventListener('click', () => bk.classList.remove('open'));
   $$('[data-open-booking]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); bk.classList.add('open'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { bk?.classList.remove('open'); closeLb(); } });
+  /* plutajuće dugme "Zakaži pregled" se sklanja kad su kontakt ili podnožje na ekranu */
+  if (bk && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target));
+      document.body.classList.toggle('bk-hide', seen.size > 0);
+    }, { threshold: 0 });
+    $$('#kontakt, .site-foot').forEach(el => io.observe(el));
+  }
 
   /* GALERIJA (lightbox po stranici; radi i u jednom HTML fajlu) */
   let figs = [], lb = null, cur = 0;

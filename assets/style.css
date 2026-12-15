@@ -863,7 +863,7 @@ header{view-transition-name:site-header}
   /* zaglavlje */
   .nav{height:62px}
   .brand{gap:9px;font-size:14px;line-height:1.2;min-width:0}
-  .brand>div:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand>div:last-child{white-space:normal;overflow:visible;font-size:13.5px;line-height:1.15;max-width:120px}
   .brand small{display:none}
   .logo{width:36px;height:36px;border-radius:11px;font-size:16px;flex:none}
   .nav-r{gap:7px}
@@ -1203,6 +1203,25 @@ h2[id],h2[data-anc],#growthForm,#vazno,#izvori,#pretraga{scroll-margin-top:96px}
 /* zadnji padajući meniji se poravnavaju udesno, da ne izađu iz ekrana */
 .menu .dd-w:nth-last-of-type(-n+2) .dd{left:auto;right:-14px;transform:translate(0,10px) scale(.97);transform-origin:100% 0}
 .menu .dd-w:nth-last-of-type(-n+2):hover .dd,.menu .dd-w:nth-last-of-type(-n+2):focus-within .dd{transform:translate(0,0) scale(1)}
+
+/* ===== QA izvještaj 15.12.2026 ===== */
+/* "Zakaži pregled" se sklanja kad su kontakt ili podnožje na ekranu; strelica na vrh tada silazi */
+.booking .bk-fab{transition:opacity .25s,visibility .25s,transform .25s,background .2s}
+body.bk-hide .booking:not(.open) .bk-fab{opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none}
+@media(min-width:641px){
+  .to-top{transition:opacity .3s,visibility .3s,transform .3s,bottom .3s}
+  body.bk-hide .to-top{bottom:24px}
+  /* razmak na dnu da plutajuća dugmad ne prekrivaju linkove u podnožju */
+  .site-foot{padding-bottom:84px}
+  /* dugme za pristupačnost: manje i niže, da ne sjeda na dugmad u naslovnom dijelu */
+  .a11y{left:12px;bottom:12px}
+  .a11y-fab{width:44px;height:44px}
+  .a11y-fab svg{width:23px;height:23px}
+}
+/* veće površine za dodir na tekstualnim linkovima */
+.pub>a,a.more,.site-foot a{display:inline-block;min-height:24px;padding-block:3px}
+/* kod greške u obrascu polje i njegov natpis ostaju ispod zaglavlja */
+.form input,.form select,.form textarea{scroll-margin-top:130px}
 
 /* ---- TAMNI REŽIM ---- */
 body.dark{--d-bg:#0A1322;--d-bg2:#0E1B2E;--d-card:#111F33;--d-txt:#E7EEF6;--ink:#E7EEF6;--muted:#A3B2C5;--line:#22344D;--sand:#0D192A;--mint:#0E1E30;--white:#0A1322;background:var(--d-bg);color:var(--ink);color-scheme:dark}

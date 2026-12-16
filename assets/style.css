@@ -556,6 +556,13 @@ html{scroll-padding-top:84px}
 .c-info .c1-jump a{background:var(--navy);border-color:var(--navy)}
 @media(max-width:640px){.maps-top .map-logo{height:170px;padding:20px}.maps-top .map-logo img{max-height:130px}.c-info .c1-jump{margin:0}}
 .maps-top .bk.nav{background:#EEF2F7;color:var(--navy);display:inline-flex;align-items:center;font-weight:600;border-radius:12px;min-height:44px;text-decoration:none}.maps-top .bk.nav::before{content:"➜";margin-right:6px;font-size:13px}
+/* Google profil i Preventiva (16.12.2026) */
+.maps-top .bk.nav.gbp{background:#fff;border:1.5px solid #4285F4;color:#1a4fb4}.maps-top .bk.nav.gbp::before{content:"📍"}
+body.dark .maps-top .bk.nav.gbp{background:transparent;color:#8ab4f8;border-color:#8ab4f8}
+.maps-top .cl-site{margin-top:4px}.maps-top .cl-site a{font-size:14px;font-weight:600;color:var(--teal-ink);text-decoration:none}.maps-top .cl-site a:hover{text-decoration:underline}
+.bk-links{font-size:12.5px;margin-top:6px}.bk-links a{color:var(--teal-ink);font-weight:600;text-decoration:none}.bk-links a:hover{text-decoration:underline}
+.pkv-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}.pkv-links a{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--teal);padding-bottom:2px}.pkv-links a:hover{color:var(--teal-ink)}
+body.dark .pkv-links a{color:var(--d-txt)}
 
 
 /* ================= MODERAN IZGLED (2026-11) ================= */
@@ -1340,6 +1347,8 @@ body.dark .par-form h3{color:var(--d-txt)!important}
 body.dark .maps-top .cl-tel a{color:var(--d-txt)!important}
 body.dark .c-info{background:var(--d-card)!important;color:var(--d-txt)!important}
 body.dark .maps-top .bk.nav{background:rgba(255,255,255,.06)!important;color:var(--d-txt)!important}
+body.dark .maps-top .bk.nav.gbp{background:var(--d-card)!important}
+body.dark .pkv-links a{color:var(--d-txt)!important}
 /* ===== Pristupačnost: kontrast u tamnom režimu ===== */
 body.dark .bk-fab,body.dark .faq-tabs button.on,body.dark .mbar .bk,body.dark .btn-primary{background:#0A7E7E!important;color:#fff!important}
 body.dark .faq-tabs button.on small{color:#fff!important}

@@ -556,6 +556,28 @@ html{scroll-padding-top:84px}
 .c-info .c1-jump a{background:var(--navy);border-color:var(--navy)}
 @media(max-width:640px){.maps-top .map-logo{height:170px;padding:20px}.maps-top .map-logo img{max-height:130px}.c-info .c1-jump{margin:0}}
 .maps-top .bk.nav{background:#EEF2F7;color:var(--navy);display:inline-flex;align-items:center;font-weight:600;border-radius:12px;min-height:44px;text-decoration:none}.maps-top .bk.nav::before{content:"➜";margin-right:6px;font-size:13px}
+/* Google profil i Preventiva (16.12.2026) */
+.maps-top .bk.nav.gbp{background:#fff;border:1.5px solid #4285F4;color:#1a4fb4}.maps-top .bk.nav.gbp::before{content:"📍"}
+body.dark .maps-top .bk.nav.gbp{background:transparent;color:#8ab4f8;border-color:#8ab4f8}
+.maps-top .cl-site{margin-top:4px}.maps-top .cl-site a{font-size:14px;font-weight:600;color:var(--teal-ink);text-decoration:none}.maps-top .cl-site a:hover{text-decoration:underline}
+.bk-links{font-size:12.5px;margin-top:6px}.bk-links a{color:var(--teal-ink);font-weight:600;text-decoration:none}.bk-links a:hover{text-decoration:underline}
+.pkv-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}.pkv-links a{font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--teal);padding-bottom:2px}.pkv-links a:hover{color:var(--teal-ink)}
+body.dark .pkv-links a{color:var(--d-txt)}
+/* Preventiva Kids kartica u naslovnom dijelu (16.12.2026) */
+.hero-pk{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;margin-top:20px;padding:14px 16px;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 30px -20px rgba(11,37,69,.45);max-width:560px}
+.hpk-logo{display:grid;place-items:center;width:190px;height:72px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 8px}
+.hpk-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.hpk-tx{display:flex;flex-direction:column;line-height:1.25}
+.hpk-tx small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-ink);font-weight:700}
+.hpk-tx b{font-size:16px;color:var(--navy)}
+.hpk-tel{font-size:22px;font-weight:800;color:var(--navy);text-decoration:none;letter-spacing:.01em}
+.hpk-btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.hpk-btns .hm{padding:9px 13px}
+.hm.nav{background:var(--navy);color:#fff}
+body.dark .hero-pk{background:var(--d-card);border-color:var(--line)}
+body.dark .hpk-tx b,body.dark .hpk-tel{color:var(--d-txt)}
+body.dark .hm.nav{background:var(--teal)}
+@media(max-width:640px){.hero-pk{padding:12px;gap:10px 12px}.hero-pk{grid-template-columns:1fr}.hpk-logo{width:100%;height:64px}.hpk-logo img{max-height:52px}.hpk-tel{font-size:20px}.hpk-btns{display:grid;grid-template-columns:1fr 1fr}.hpk-btns .hm{justify-content:center}}
 
 
 /* ================= MODERAN IZGLED (2026-11) ================= */
@@ -1340,6 +1362,12 @@ body.dark .par-form h3{color:var(--d-txt)!important}
 body.dark .maps-top .cl-tel a{color:var(--d-txt)!important}
 body.dark .c-info{background:var(--d-card)!important;color:var(--d-txt)!important}
 body.dark .maps-top .bk.nav{background:rgba(255,255,255,.06)!important;color:var(--d-txt)!important}
+body.dark .maps-top .bk.nav.gbp{background:var(--d-card)!important}
+body.dark .pkv-links a{color:var(--d-txt)!important}
+body.dark .hero-pk{background:var(--d-card)!important}
+body.dark .hpk-logo{background:var(--d-card)!important}
+body.dark .hpk-tx b{color:var(--d-txt)!important}
+body.dark .hpk-tel{color:var(--d-txt)!important}
 /* ===== Pristupačnost: kontrast u tamnom režimu ===== */
 body.dark .bk-fab,body.dark .faq-tabs button.on,body.dark .mbar .bk,body.dark .btn-primary{background:#0A7E7E!important;color:#fff!important}
 body.dark .faq-tabs button.on small{color:#fff!important}
